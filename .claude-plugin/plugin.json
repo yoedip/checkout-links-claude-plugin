@@ -1,0 +1,31 @@
+{
+  "name": "checkout-links",
+  "displayName": "Checkout Links",
+  "version": "1.0.0",
+  "description": "Make links that take buyers straight to your store's checkout with the cart already filled, and see which link sold.",
+  "author": {
+    "name": "Checkout Links",
+    "url": "https://checkoutlinks.com"
+  },
+  "homepage": "https://checkoutlinks.com",
+  "repository": "https://github.com/yoedip/checkout-links-claude-plugin",
+  "license": "MIT",
+  "keywords": [
+    "checkout",
+    "ecommerce",
+    "shopify",
+    "links",
+    "attribution"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://checkoutlinks.com/help/integrations/mcp-server",
+  "supportUrl": "https://checkoutlinks.com/help",
+  "privacyPolicyUrl": "https://checkoutlinks.com/privacy-policy",
+  "termsOfServiceUrl": "https://checkoutlinks.com/terms-and-conditions",
+  "mcpServers": {
+    "checkout-links": {
+      "type": "http",
+      "url": "https://mcp.checkoutlinks.com"
+    }
+  }
+}
