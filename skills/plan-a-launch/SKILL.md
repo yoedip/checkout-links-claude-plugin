@@ -1,6 +1,6 @@
 ---
 name: plan-a-launch
-description: Make a Checkout Links link for a launch or a limited offer. Use for a VIP presale, early access, a product drop, a pre-order, a flash sale with an end time, a limited number of orders, or a link only some customers should be able to open.
+description: Set up a Checkout Links link for a launch or a limited offer. Use for a VIP presale, early access, a product drop, a pre-order, a flash sale with an end time, a limited number of orders, or a link only some customers should be able to open.
 ---
 
 # Plan a launch or a limited offer
@@ -20,13 +20,13 @@ Create the link with `create_link` (see the build-a-link skill for products and 
 
 | The launch needs | Set |
 |---|---|
-| Opens at a time | `starts_at` in `access`, like `2026-11-27T09:00` (store time). Before that the link takes no orders |
-| Closes at a time | `ends_at` in `access` |
-| Only N orders | `usage_limit` in `access` |
-| One per customer | `once_per_customer: true` in `access` |
-| Invited people only | `passcode` in `access`: four digits, sent to the invited people with the link |
+| Opens at a time | `access.starts_at`, like `2026-11-27T09:00` (store time). Before that the link takes no orders |
+| Closes at a time | `access.ends_at` |
+| Only N orders | `access.usage_limit` |
+| One per customer | `access.once_per_customer: true` |
+| Invited people only | `access.passcode`: four digits, sent to the invited people with the link |
 
-Add urgency on the page before checkout with a `countdown` block in the popup: `until: "link_end"` counts down to the link's end time, so the timer and the limit can never disagree. Its text must contain the `timer` placeholder (the word in double curly braces), for example "Early access ends in" and the placeholder.
+Add urgency on the page before checkout with a `countdown` block in the popup: `until: "link_end"` counts down to the link's end time, so the timer and the limit can never disagree. Its text must contain `{{ timer }}`, for example "Early access ends in {{ timer }}".
 
 For a pre-order or a deposit, the product needs that purchase option in the store first. `search_products` lists a product's purchase options; pass the one wanted as the item's `purchase_option_id`.
 
@@ -49,7 +49,7 @@ For a pre-order or a deposit, the product needs that purchase option in the stor
 
 ## A limit that has been reached
 
-`get_link` shows how much of a limit is used: `uses` in `access` beside `usage_limit`, and `customers_used` in `access` on a once per customer link. A link that reached its limit is switched off.
+`get_link` shows how much of a limit is used: `access.uses` beside `usage_limit`, and `access.customers_used` on a once per customer link. A link that reached its limit is switched off.
 
 - To sell more through the same link, raise `usage_limit` with `update_link` and switch the link on again (`active: true`).
 - To start the count again, `reset_link_usage` with `reset: "uses"`; with `reset: "customers"` the customers who used a once per customer link may order again. The count cleared cannot be brought back, so say what it was first. Neither switches the link on.
