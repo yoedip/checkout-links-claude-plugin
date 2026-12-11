@@ -54,4 +54,4 @@ Some things a link depends on are set once for the whole store: whether what lin
 
 ## When the link is right and it still fails
 
-If the link's settings, its products and the store all check out and a buyer still cannot get through, or a tool's answer contradicts what the user sees in their store, that is for the Checkout Links team: tell the user what was checked, and that they can write to hello@checkoutlinks.com with it.
+If the link's settings, its products and the store all check out and a buyer still cannot get through, or a tool's answer contradicts what the user sees in their store, that is for the Checkout Links team: tell the user what was checked, and that they can write to the team with it, from Help in the Checkout Links app's side menu.

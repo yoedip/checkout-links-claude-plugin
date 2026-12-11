@@ -109,7 +109,7 @@ To change a popup, read it with `get_link`, change the list and send all of it b
 
 ### Text
 
-The text of a callout, a countdown and a consent block is written a line per paragraph, with a few marks: a line starting with `## ` is a heading and `### ` a subheading, `- ` a bullet, `1. ` a numbered point; `**words**` are bold, `*words*` italic, and `[words](https://…)` a link (an https address, or a path on the store). A short callout needs none of them: one plain sentence reads best. Text read from `get_link` uses the same marks.
+The text of a callout, a countdown and a consent block is written a line per paragraph, with a few marks: a line starting with `## ` is a heading and `### ` a subheading, `- ` a bullet, `1. ` a numbered point; `**words**` are bold, `*words*` italic, and `[words](address)` a link (an address that starts with https, or a path on the store). A short callout needs none of them: one plain sentence reads best. Text read from `get_link` uses the same marks.
 
 ### Colours
 

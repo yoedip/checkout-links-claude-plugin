@@ -56,7 +56,7 @@ Only when you allowed changes at sign-in.
 
 ## What you need
 
-A Shopify store. Sign in with any email. If Checkout Links is not connected to your store yet, the sign-in page asks for the store's myshopify.com address and opens Checkout Links in your Shopify admin (installing it first if needed), where you press Connect; then you finish on the sign-in page. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
+A Shopify store. Sign in with any email. If Checkout Links is not connected to your store yet, the sign-in page asks for the store's myshopify.com address and opens Checkout Links in your Shopify admin (adding it to the store first if needed), where you press Connect; then you finish on the sign-in page. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
 
 ## Signing in
 

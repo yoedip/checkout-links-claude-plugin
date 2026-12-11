@@ -1,11 +1,11 @@
 ---
 name: set-up-the-page
-description: Build or change the seller's public page on checkout.to, the one address that lists their links. Use when the user wants a page for their bio, asks what is on their page, wants links added, removed or reordered on it, or wants its name, pictures, social icons, questions, look or address changed.
+description: Build or change the seller's public page, the one address that lists their links. Use when the user wants a page for their bio, asks what is on their page, wants links added, removed or reordered on it, or wants its name, pictures, social icons, questions, look or address changed.
 ---
 
 # The seller's page
 
-Every seller has one public page, `checkout.to/<handle>`: a name and a picture at the top, a row of social icons, the links the seller chose to show, links to other places, and questions at the foot. It is what goes in a social bio. A link is NOT on the page unless it was put there.
+Every seller has one public page, at an address that ends in their handle: a name and a picture at the top, a row of social icons, the links the seller chose to show, links to other places, and questions at the foot. It is what goes in a social bio. A link is NOT on the page unless it was put there.
 
 - `get_page` shows the page as it is. Start here: everything else is a change to what it returns.
 - `update_page` changes it. Only what is sent changes.

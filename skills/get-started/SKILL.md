@@ -13,7 +13,7 @@ The user signs in with an email address: signing in sends it a six-digit code, a
 
 - **No code arrives.** Check the spam folder, then ask for a new code on the same page. An address can ask a few times an hour.
 - **They already use Checkout Links.** Signing in with an email that is on the store's account (in the Checkout Links app: MCP, in the side menu) offers that store on the sign-in page.
-- **They have no checkout connected, or want another one.** The sign-in page asks for it ("Connect your checkout", or "Connect another checkout" under the buttons): they type the store's myshopify.com address, open the page it gives them in their Shopify admin, press Connect there, and come back to the sign-in tab to finish. If the app is not installed yet, Shopify installs it and the app runs a short setup first; the sign-in page then opens it again.
+- **They have no checkout connected, or want another one.** The sign-in page asks for it ("Connect your checkout", or "Connect another checkout" under the buttons): they type the store's myshopify address (the one Shopify gave the store, which ends in "myshopify dot com"), open the page it gives them in their Shopify admin, press Connect there, and come back to the sign-in tab to finish. If the app is not on the store yet, Shopify adds it and the app runs a short setup first; the sign-in page then opens it again.
 
 A connection is either read-only or may make changes: the user ticks "Allow changes" when approving it. A read-only connection has no tools for creating or changing links at all. If the user asks for a change and those tools are missing, tell them to connect again and allow changes.
 
@@ -21,9 +21,9 @@ A connection is either read-only or may make changes: the user ticks "Allow chan
 
 When a tool answers that no store is connected to the account, the user chose to connect without a checkout on the sign-in page. Connect it with them:
 
-1. Ask for the store's myshopify.com address (my-store.myshopify.com). Their own domain is not enough; the myshopify.com address is in the Shopify admin under Settings → Domains.
+1. Ask for the store's myshopify address: the name Shopify gave the store, followed by "myshopify dot com". Their own domain is not enough; the myshopify address is in the Shopify admin under Settings → Domains.
 2. Call `connect_store` with it and give the user the link it returns. It works for an hour.
-3. The link opens Checkout Links in their Shopify admin. If the app is not installed yet, Shopify asks to install it and the app runs a short setup; after that they open the same link again.
+3. The link opens Checkout Links in their Shopify admin. If the app is not on the store yet, Shopify asks to add it and the app runs a short setup; after that they open the same link again.
 4. The page shows this tool and their email. They press Connect.
 5. Call `connect_store` again: it answers with the connected store, and every other tool works from then on with no new sign-in.
 
@@ -53,4 +53,4 @@ Keep the answer to what the user asked. Do not recite this list unprompted.
 
 ## When Checkout Links cannot do what was asked
 
-Say so plainly: what cannot be done here, and the nearest thing that can. Do not work around a missing setting by saving something else and calling it done. A question about an order, a bill or the user's account, and anything they want Checkout Links to know, goes to hello@checkoutlinks.com from the user themselves.
+Say so plainly: what cannot be done here, and the nearest thing that can. Do not work around a missing setting by saving something else and calling it done. A question about an order, a bill or the user's account, and anything they want Checkout Links to know, goes to the Checkout Links team from the user themselves: Help, in the Checkout Links app's side menu, is where they write to it.
