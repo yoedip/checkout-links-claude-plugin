@@ -5,7 +5,7 @@ description: Make many Checkout Links links from one, each with its own address 
 
 # A link per person
 
-When the user wants links that are the same except for a name or a number, do not make them one by one. Make ONE link with the right settings, the parent, then make child links from it. A child link is a real link with its own `url`, its own usage limit and its own numbers, copied from the parent.
+When the user wants links that are the same except for a name or a number, do not make them one by one. Make ONE link with the right settings, the parent, then make child links from it. A child link is a real link with its own address, its own usage limit and its own numbers, copied from the parent.
 
 ## Steps
 
@@ -22,7 +22,7 @@ When the user wants links that are the same except for a name or a number, do no
    - `names`: one link per name. The usual choice for people.
    - `links`: when each link has values of its own: `{name: "Anna Berg", values: {handle: "@anna"}}` fills `{{ link_handle }}`.
    - `count`: that many numbered links, for a batch nobody needs to name. With `number_values`, the named tracking values get each link's number too, so a parent tag `gift` becomes `gift-1`, `gift-2`.
-5. **Give the user the list**: each name with its `url`. For more than a handful, a table.
+5. **Give the user the list**: each name with its link's address. For more than a handful, a table.
 
 ## One-time links
 

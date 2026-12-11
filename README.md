@@ -8,7 +8,7 @@ This plugin connects Claude to your Checkout Links account and adds the know-how
 - **link-per-person**: a link for each creator, sales rep or customer, made from one link.
 - **personal-links**: a reorder link, or a link that is one customer's own.
 - **plan-a-launch**: a presale, a drop or a limited offer, with a start, an end and who may open it.
-- **set-up-the-page**: your public page on checkout.to: what is on it, how it looks, its address.
+- **set-up-the-page**: your public page: what is on it, how it looks, its address.
 - **set-up-the-store**: what your links depend on in the store: products a link can sell, and the store-wide switches.
 - **read-link-results**: clicks, orders and what buyers paid, per link and per source.
 - **fix-a-link**: why a link is not working or not selling.
@@ -16,7 +16,7 @@ This plugin connects Claude to your Checkout Links account and adds the know-how
 
 ## What Claude can do with it
 
-Everything the plugin does goes through one server, `https://mcp.checkoutlinks.com`, run by Checkout Links. It works on one store: the one you connect when you sign in. On the sign-in page you choose whether Claude may make changes or only read. With "only read", none of the tools under "Creates, changes and publishes" and "Deletes" are offered.
+Everything the plugin does goes through one server, run by Checkout Links. It works on one store: the one you connect when you sign in. On the sign-in page you choose whether Claude may make changes or only read. With "only read", none of the tools under "Creates, changes and publishes" and "Deletes" are offered.
 
 ### Reads
 
@@ -36,7 +36,7 @@ Only when you allowed changes at sign-in.
 - `update_child_links`: writes a link's settings over all of its child links, replacing changes made on a child link itself.
 - `change_child_links`: pauses child links, switches them on again, or deletes them (see Deletes).
 - `change_link_path`, `change_page_handle`: change a link's address, or the address of your public page. The old address stops working at once.
-- `update_page`: publishes to your public page on checkout.to: what is on it, how it looks, and whether the page is live.
+- `update_page`: publishes to your public page: what is on it, how it looks, and whether the page is live.
 - `publish_products`: publishes products and collections to your store's Checkout Links sales channel, so a link can sell them. It changes nothing about the products themselves.
 - `set_up_store`: switches on, for the whole store, Checkout Links' discount and the checkout rule behind "once per customer". It cannot switch either off.
 - `reset_link_usage`: clears what a link's limit has counted, so the link can be used again. The cleared count cannot be brought back.
@@ -56,7 +56,7 @@ Only when you allowed changes at sign-in.
 
 ## What you need
 
-A Shopify store. Sign in with any email. If Checkout Links is not connected to your store yet, the sign-in page asks for the store's myshopify.com address and opens Checkout Links in your Shopify admin (adding it to the store first if needed), where you press Connect; then you finish on the sign-in page. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
+A Shopify store. Sign in with any email. If Checkout Links is not connected to your store yet, the sign-in page asks for the store's myshopify address and opens Checkout Links in your Shopify admin (adding it to the store first if needed), where you press Connect; then you finish on the sign-in page. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
 
 ## Signing in
 

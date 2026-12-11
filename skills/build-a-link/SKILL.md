@@ -5,7 +5,7 @@ description: Create or change a Checkout Links link. Use when the user wants a l
 
 # Build or change a link
 
-A link puts a set cart in the store's checkout. It is identified by its `shortcode`; its `url` is what the seller shares.
+A link puts a set cart in the store's checkout. It is identified by its `shortcode`; its address is what the seller shares.
 
 ## Creating
 
@@ -13,8 +13,8 @@ A link puts a set cart in the store's checkout. It is identified by its `shortco
 2. **Check what the search said.**
    - `requires_purchase_option`: the product can only be sold with one of its purchase options (a pre-order, a deposit, a subscription). Pass that option's id as the item's `purchase_option_id`.
    - Out of stock: say so before making the link.
-3. **`create_link`** with a `name` (the seller's own label) and `items`. Add a `path` when the user wants a readable address, like `vip-presale`; without one the link gets a short code. A taken path gets a number added, so read the `url` that comes back rather than assuming it.
-4. **Give the user the `url`.** If the answer has `warnings`, tell the user what they say: a warning means the link was saved but something will not work as asked.
+3. **`create_link`** with a `name` (the seller's own label) and `items`. Add a `path` when the user wants a readable address, like `vip-presale`; without one the link gets a short code. A taken path gets a number added, so read the address that comes back rather than assuming it.
+4. **Give the user the link's address.** If the answer has `warnings`, tell the user what they say: a warning means the link was saved but something will not work as asked.
 
 Create one link and show it before making more. A link that is wrong is cheaper to fix once than twenty times.
 
@@ -60,7 +60,7 @@ A template is a link kept only to copy from: it has no address and buyers cannot
 | The page restyled | `page_css` (below) |
 | A QR code for print or a screen | `get_link_qr` (below) |
 | The link shown on the seller's public page | `on_page: true`. Off unless put there |
-| A nicer preview when shared | `preview.title`, `preview.description`, `preview.image` (the https address of a picture) |
+| A nicer preview when shared | `preview.title`, `preview.description`, `preview.image` (the web address of a picture) |
 
 ## Promotions
 
@@ -109,7 +109,7 @@ To change a popup, read it with `get_link`, change the list and send all of it b
 
 ### Text
 
-The text of a callout, a countdown and a consent block is written a line per paragraph, with a few marks: a line starting with `## ` is a heading and `### ` a subheading, `- ` a bullet, `1. ` a numbered point; `**words**` are bold, `*words*` italic, and `[words](address)` a link (an address that starts with https, or a path on the store). A short callout needs none of them: one plain sentence reads best. Text read from `get_link` uses the same marks.
+The text of a callout, a countdown and a consent block is written a line per paragraph, with a few marks: a line starting with `## ` is a heading and `### ` a subheading, `- ` a bullet, `1. ` a numbered point; `**words**` are bold, `*words*` italic, and `[words](address)` a link (a full web address, or a path on the store). A short callout needs none of them: one plain sentence reads best. Text read from `get_link` uses the same marks.
 
 ### Colours
 
@@ -148,10 +148,10 @@ Scans show in the link's results like any other opening of the link.
 
 - Prefer a block's own setting where there is one (a callout's `style`, the checkout button's `color`). Use the stylesheet for the rest.
 - It is the whole stylesheet: read it with `get_link`, change it, and send all of it back. `null` removes it.
-- CSS only: no tags, no backslashes, no `@import`, and `url()` only with `data:image/` values. Anything else and the whole stylesheet is refused.
+- CSS only: no tags, no backslashes, no bringing in another stylesheet, and a picture only as inline data, never fetched from an address. Anything else and the whole stylesheet is refused.
 - Each block's root carries `data-block` with its type (`[data-block="callout"]`) and `data-block-id` with its id from `get_link`. Inside: the panel is `.pc-modal__container`, a cart line `.pc-item`, prices `.pc-price--current` and `.pc-price--original`, the summary `.pc-summary`, the checkout button `.pc-checkout-btn`, the timer `.pc-countdown__timer`.
 - Colours set on a block are inline styles: a rule needs `!important` to win over them.
 
 ## After a change
 
-Say what changed in one or two sentences and give the `url`. Do not paste the whole link back unless asked.
+Say what changed in one or two sentences and give the link's address. Do not repeat the whole link back unless asked.

@@ -1,6 +1,6 @@
 ---
 name: plan-a-launch
-description: Set up a Checkout Links link for a launch or a limited offer. Use for a VIP presale, early access, a product drop, a pre-order, a flash sale with an end time, a limited number of orders, or a link only some customers should be able to open.
+description: Make a Checkout Links link for a launch or a limited offer. Use for a VIP presale, early access, a product drop, a pre-order, a flash sale with an end time, a limited number of orders, or a link only some customers should be able to open.
 ---
 
 # Plan a launch or a limited offer
