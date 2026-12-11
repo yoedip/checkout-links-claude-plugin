@@ -14,14 +14,14 @@ Work from the link itself to its numbers. Read first, change nothing until the c
 | What `get_link` shows | What the buyer sees | Fix |
 |---|---|---|
 | `active` is false | The link does not work | `update_link` with `active: true`, after asking why it was off |
-| `access.starts_at` in the future | Not started yet | Wait, or move the start |
-| `access.ends_at` in the past | Ended | Move or remove the end |
-| `access.usage_limit` set | Stops after that many orders. A link switched off with a limit set has probably reached it | Raise the limit and switch it on |
-| `access.once_per_customer` | A returning customer is refused | Expected; say so |
-| `access.passcode` | A code is asked for | Give the buyer the code, or remove it |
+| `starts_at` in `access` in the future | Not started yet | Wait, or move the start |
+| `ends_at` in `access` in the past | Ended | Move or remove the end |
+| `usage_limit` in `access` set | Stops after that many orders. A link switched off with a limit set has probably reached it | Raise the limit and switch it on |
+| `once_per_customer` in `access` | A returning customer is refused | Expected; say so |
+| `passcode` in `access` | A code is asked for | Give the buyer the code, or remove it |
 | No `items` | An empty cart | Add items |
 
-Schedule times from `get_link` are in the store's own time, with the zone named in `access.timezone`. Compare them with the time now in that zone, not the user's.
+Schedule times from `get_link` are in the store's own time, with the zone named in `timezone` in `access`. Compare them with the time now in that zone, not the user's.
 
 ## 2. Check the products
 
@@ -32,7 +32,7 @@ Schedule times from `get_link` are in the store's own time, with the zone named 
 - Read the link's `promotions`: is `enabled` true, and does the tier's condition match the cart the buyer had? A `cart_total` condition is in the store's currency.
 - `applies_to: "link_items"` counts only the link's own products, not what the buyer added.
 - A `discount_code` reward needs that code to exist and be valid in the store.
-- When a save returns the warning that discounts are switched off for the store, nothing on any link will apply until the merchant switches them on in Checkout Links (Settings, Features). Tell the user exactly that; it cannot be changed from here.
+- When a save returns the warning that discounts are switched off for the store, nothing on any link will apply until the merchant switches them on in the Checkout Links app, on its Features page. Tell the user exactly that; it cannot be changed from here.
 
 ## 4. It works but does not sell
 
@@ -54,4 +54,4 @@ Some things a link depends on are set once for the whole store: whether what lin
 
 ## When the link is right and it still fails
 
-If the link's settings, its products and the store all check out and a buyer still cannot get through, or a tool's answer contradicts what the user sees in their store, that is for the Checkout Links team: tell the user what was checked, and that they can write to the team with it, from Help in the Checkout Links app's side menu.
+If the link itself, its products and the store all check out and a buyer still cannot get through, or a tool's answer contradicts what the user sees in their store, that is for the Checkout Links team: tell the user what was checked, and that they can write to the team with it, from Help in the Checkout Links app's side menu.

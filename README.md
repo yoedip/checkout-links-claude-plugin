@@ -16,36 +16,36 @@ This plugin connects Claude to your Checkout Links account and adds the know-how
 
 ## What Claude can do with it
 
-Everything the plugin does goes through one server, run by Checkout Links. It works on one store: the one you connect when you sign in. On the sign-in page you choose whether Claude may make changes or only read. With "only read", none of the tools under "Creates, changes and publishes" and "Deletes" are offered.
+Everything the plugin does goes through one server, operated by Checkout Links. It works on one store: the one you connect when you sign in. When you sign in you choose whether Claude may make changes or only read. With "only read", nothing under "Creates, changes and publishes" or "Deletes" is offered.
 
 ### Reads
 
-- `find_links`, `get_link`, `get_link_qr`: your links, their settings and their QR codes.
-- `get_link_stats`, `get_store_stats`: clicks, orders and what buyers paid.
-- `get_page`, `get_page_qr`: your public page and its QR code.
-- `search_products`, `find_collections`, `find_discount_codes`, `get_store`: your store's products, collections, discount codes, currencies and order tags.
-- `find_customers`: your store's customers by name or email: name, email, number of orders, and the code that makes a link that customer's own.
-- `connect_store`: gives a link for connecting a store. Nothing is connected until someone signed in to that store's Shopify admin opens the link and presses Connect.
+- Your links, what each one is made of, and their QR codes.
+- Clicks, orders and what buyers paid, for a link and for the store.
+- Your public page and its QR code.
+- Your store's products, collections, discount codes, currencies and order tags.
+- Your store's customers by name or email: name, email, number of orders, and the short code that makes a link that customer's own.
+- It can give you a link for connecting a store. Nothing is connected until someone signed in to that store's Shopify admin opens it and agrees.
 
 ### Creates, changes and publishes
 
 Only when you allowed changes at sign-in.
 
-- `create_link`, `duplicate_link`, `create_child_links`: make new links. A link that is switched on is public: anyone with its address can open it.
-- `update_link`: changes a link: what it sells, its tracking, its limits, what a buyer gets, the page shown before checkout, and whether it is switched on.
-- `update_child_links`: writes a link's settings over all of its child links, replacing changes made on a child link itself.
-- `change_child_links`: pauses child links, switches them on again, or deletes them (see Deletes).
-- `change_link_path`, `change_page_handle`: change a link's address, or the address of your public page. The old address stops working at once.
-- `update_page`: publishes to your public page: what is on it, how it looks, and whether the page is live.
-- `publish_products`: publishes products and collections to your store's Checkout Links sales channel, so a link can sell them. It changes nothing about the products themselves.
-- `set_up_store`: switches on, for the whole store, Checkout Links' discount and the checkout rule behind "once per customer". It cannot switch either off.
-- `reset_link_usage`: clears what a link's limit has counted, so the link can be used again. The cleared count cannot be brought back.
+- Makes new links, copies of a link, and child links of a link. A link that is switched on is public: anyone who has it can open it.
+- Changes a link: what it sells, its tracking, its limits, what a buyer gets, the page shown before checkout, and whether it is switched on.
+- Writes a link over all of its child links, replacing changes made on a child link itself.
+- Pauses child links and switches them on again.
+- Changes where a link is found, or where your public page is found. The old place stops working at once.
+- Publishes to your public page: what is on it, how it looks, and whether the page is live.
+- Publishes products and collections to your store's Checkout Links sales channel, so a link can sell them. It changes nothing about the products themselves.
+- Switches on, for the whole store, Checkout Links' discount and the checkout rule behind "once per customer". It cannot switch either off.
+- Clears what a link's limit has counted, so the link can be used again. The cleared count cannot be brought back.
 
 ### Deletes
 
 Only when you allowed changes at sign-in.
 
-- `delete_links`, and `change_child_links` when asked to delete: delete links for good. Their addresses stop working at once and they cannot be brought back.
+- Deletes links and child links for good. They stop working at once and cannot be brought back.
 
 ### What it cannot do
 
@@ -56,11 +56,11 @@ Only when you allowed changes at sign-in.
 
 ## What you need
 
-A Shopify store. Sign in with any email. If Checkout Links is not connected to your store yet, the sign-in page asks for the store's myshopify address and opens Checkout Links in your Shopify admin (adding it to the store first if needed), where you press Connect; then you finish on the sign-in page. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
+A Shopify store. You sign in with your email. If your store is not connected to Checkout Links yet, the sign-in page takes you through connecting it. An email that is already on the store's account (in the Checkout Links app: MCP, in the side menu) is offered that store at once.
 
 ## Signing in
 
-The first time Claude uses Checkout Links it opens a sign-in page. Enter your email, then the six-digit code sent to it, and choose whether Claude may make changes or only read. Buyers always check out on your store's own domain; Checkout Links never takes a payment and cannot change your products.
+The first time Claude uses Checkout Links it asks you to sign in with your email and a six-digit code sent to it, and to choose whether Claude may make changes or only read. Buyers always check out in your store's own checkout; Checkout Links never takes a payment and cannot change your products.
 
 ## Help
 

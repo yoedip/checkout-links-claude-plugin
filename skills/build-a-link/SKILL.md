@@ -24,8 +24,8 @@ Create one link and show it before making more. A link that is wrong is cheaper 
 
 - `items` replaces the whole list. To add a product, send the current items and the new one.
 - Inside `cart`, `tracking`, `access` and `preview`, a value left out stays as it is, and `null` removes it.
-- `promotions.tiers` and `popup.blocks` are whole lists. Read the link with `get_link` first, then send the list back with the change made. A tier, reward or block sent with its `id` keeps the settings it is not given; one without an `id` is new; one left out is removed.
-- `tracking.order_tags` replaces the list of tags.
+- `tiers` in `promotions` and `blocks` in `popup` are whole lists. Read the link with `get_link` first, then send the list back with the change made. A tier, reward or block sent with its `id` keeps what it is not given; one without an `id` is new; one left out is removed.
+- `order_tags` in `tracking` replaces the list of tags.
 - A link's shortcode never changes. Its address changes only with `change_link_path`, and the old address then stops working at once: nothing redirects it. Before calling it, tell the user that anything already shared with the old address will break, and ask. The QR code keeps working.
 
 Switch a link off with `active: false` rather than deleting it when the user may want it back. `delete_links` cannot be undone and the address stops working at once: confirm with the user first, naming the links.
@@ -41,26 +41,26 @@ A template is a link kept only to copy from: it has no address and buyers cannot
 - To keep a link as a template, `duplicate_link` with `as_template: true`. To make a template from nothing, `create_link` with `as_template: true`.
 - When the user asks for a link "like our usual one", look at the templates before building from nothing.
 
-## Settings, by what the user asks for
+## What to set, by what the user asks for
 
 | The user wants | Set |
 |---|---|
 | To see where sales came from | `tracking`: `utm_source`, `utm_medium`, `utm_campaign`, `ref`, and `order_tags` for a tag on every order |
-| A start or end time | `access.starts_at`, `access.ends_at`. A time without an offset, like `2026-11-27T09:00`, is the store's own time |
-| A link that works once, or N times | `access.usage_limit` |
-| One order per customer | `access.once_per_customer` |
-| A code to open it | `access.passcode`: exactly four digits |
+| A start or end time | `starts_at` in `access`, `ends_at` in `access`. A time without an offset, like `2026-11-27T09:00`, is the store's own time |
+| A link that works once, or N times | `usage_limit` in `access` |
+| One order per customer | `once_per_customer` in `access` |
+| A code to open it | `passcode` in `access`: exactly four digits |
 | A minimum or maximum in the cart | `cart`, or `min_quantity` and `max_quantity` on an item |
 | Money off one product | the item's `discount`: `{percentage: 20}` or `{amount: 5}` in the store's currency |
 | Money off the order, free shipping, a free gift, an existing code | `promotions` (below) |
 | A page before checkout | `popup` (below) |
 | Something written on an order's line | the item's `attributes`: `{"Engraving": "Anna"}`. The item's whole set: one left out is removed |
-| A link for a company buyer | `access.b2b: true`. The store needs B2B, and the link cannot have a popup |
+| A link for a company buyer | `b2b: true` in `access`. The store needs B2B, and the link cannot have a popup |
 | A reorder link, or one customer's own link | see the personal-links skill |
 | The page restyled | `page_css` (below) |
 | A QR code for print or a screen | `get_link_qr` (below) |
 | The link shown on the seller's public page | `on_page: true`. Off unless put there |
-| A nicer preview when shared | `preview.title`, `preview.description`, `preview.image` (the web address of a picture) |
+| A nicer preview when shared | `title` in `preview`, `description` in `preview`, `image` in `preview` (the web address of a picture) |
 
 ## Promotions
 
@@ -98,7 +98,7 @@ A `cart_total` threshold and a fixed `amount` are in the store's own currency. A
 
 The popup is the page a buyer sees before checkout, as a list of blocks in order. A logo, the cart, the summary and the checkout button are always there.
 
-- `callout`: a message. `countdown`: a timer, its text must contain `{{ timer }}`; `until: "minutes"` counts from when the buyer opens the link, `until: "link_end"` counts to the link's end time.
+- `callout`: a message. `countdown`: a timer, its text must contain the `timer` placeholder (the word in double curly braces); `until: "minutes"` counts from when the buyer opens the link, `until: "link_end"` counts to the link's end time.
 - `upsells`: more products to add, from chosen variants, a collection (`find_collections` for its id) or the store's recommendations (`recommendations`: `related` or `complementary`), with an optional `discount_percentage`. With chosen variants, `product_settings` sets things product by product: its own `discount` (a percentage or an amount), the fewest and most a buyer may add, and how it is sold when the product has purchase options. It is the whole list: a product left out has no limits. `show_variants_separately` lists each variant as its own product.
 - `kaching_bundles`: a bundle deal from the Kaching Bundles app, for a store that uses it. Give the `product_id` the deal is on (from `search_products`); `deal_block_id` picks one of several deals. The deal becomes the popup's cart: a popup with this block shows neither the link's own cart items nor any `upsells` block. If the product has no deal in that app, the buyer reads "This bundle is no longer available." So only add it when the user says they use Kaching Bundles and names the product, and open the link afterwards to see the deal is there.
 - `progress_bar`: how far the buyer is from each promotion tier ("Add 2 more to get free shipping"). It shows the link's own tiers, so it needs promotions with at least one tier; without them it shows nothing, and the save says so.
@@ -123,13 +123,13 @@ The bar writes its own sentences from each tier. To replace them, give `tier_lab
 
 ### Another language
 
-The popup's fixed words (Add, Sold out, Subtotal, Total and so on) are in English unless translated. `popup.translations` takes them by label; a label left out stays, and `null` puts the English word back. To translate a popup, send every label in the user's language in one call, without `blocks`, and translate the text of the blocks themselves (callouts, the button) as a separate change to the blocks. `countdown_units` is four words for days, hours, minutes and seconds, like `d h m s`.
+The popup's fixed words (Add, Sold out, Subtotal, Total and so on) are in English unless translated. `translations` in `popup` takes them by label; a label left out stays, and `null` puts the English word back. To translate a popup, send every label in the user's language in one call, without `blocks`, and translate the text of the blocks themselves (callouts, the button) as a separate change to the blocks. `countdown_units` is four words for days, hours, minutes and seconds, like `d h m s`.
 
 ## The seller's page
 
 Every seller has a public page that lists the links they choose to show. A link is not on it unless `on_page` is true, so email offers, one-time links and links for one person stay private by default.
 
-- Before putting a link on the page, check what a visitor will read: the page shows the link's share title and text (`preview.title`, `preview.description`), and falls back to the link's own name, which is often the seller's shorthand. Set a clear title first.
+- Before putting a link on the page, check what a visitor will read: the page shows the link's share title and text (`title` in `preview`, `description` in `preview`), and falls back to the link's own name, which is often the seller's shorthand. Set a clear title first.
 - A link with a passcode shows on the page marked as needing a code. A child link and a template cannot be on the page.
 - Ask before putting a link on the page when the user did not ask for it: it makes the offer public.
 - The page itself (its name, pictures, the order of its links, what it says of each) is changed with `update_page`: see the set-up-the-page skill.
@@ -146,7 +146,7 @@ Scans show in the link's results like any other opening of the link.
 
 `page_css` is CSS for the link's page, for stores that have custom CSS switched on. A store that does not is told so when the save is refused; nothing can be done about that from here.
 
-- Prefer a block's own setting where there is one (a callout's `style`, the checkout button's `color`). Use the stylesheet for the rest.
+- Prefer a block's own option where there is one (a callout's `style`, the checkout button's `color`). Use the stylesheet for the rest.
 - It is the whole stylesheet: read it with `get_link`, change it, and send all of it back. `null` removes it.
 - CSS only: no tags, no backslashes, no bringing in another stylesheet, and a picture only as inline data, never fetched from an address. Anything else and the whole stylesheet is refused.
 - Each block's root carries `data-block` with its type (`[data-block="callout"]`) and `data-block-id` with its id from `get_link`. Inside: the panel is `.pc-modal__container`, a cart line `.pc-item`, prices `.pc-price--current` and `.pc-price--original`, the summary `.pc-summary`, the checkout button `.pc-checkout-btn`, the timer `.pc-countdown__timer`.

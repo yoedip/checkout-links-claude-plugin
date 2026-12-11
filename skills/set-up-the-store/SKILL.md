@@ -27,7 +27,7 @@ A collection needs the same: `find_collections` shows `published` for each, and 
 ## What a link gives does not apply
 
 - `discounts: "off"` in `get_store`: every link's discounts, free gifts and free shipping are saved and do nothing at checkout. `set_up_store` with `discounts: true` switches them on for the whole store. A save says so in `warnings` when this is the case.
-- `once_per_customer_rule` not `on`: a link's once per customer limit is saved and customers can still order again. `set_up_store` with `once_per_customer_rule: true` switches the store's checkout rule on. It never stops a checkout when it cannot run.
+- `once_per_customer_rule` not `on`: a link's once per customer limit is saved and customers can still order again. `set_up_store` with `once_per_customer_rule: true` switches the store's checkout rule on. It never stops a checkout when it cannot do its work.
 
 Both are store-wide and stay on. Say what will be switched on before doing it when the user did not ask for it.
 

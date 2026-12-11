@@ -14,7 +14,7 @@ Every seller has one public page, at an address that ends in their handle: a nam
 
 ## The lists are whole lists
 
-`links`, `socials`, `elsewhere.links` and `questions.items` are each sent as the WHOLE list, in the order the page shows them. To add one thing, read the page, add it to the list and send the list back; sending only the new thing takes the others off. To reorder, send the same things in the new order.
+`links`, `socials`, `links` in `elsewhere` and `items` in `questions` are each sent as the WHOLE list, in the order the page shows them. To add one thing, read the page, add it to the list and send the list back; sending only the new thing takes the others off. To reorder, send the same things in the new order.
 
 ## A first page
 
