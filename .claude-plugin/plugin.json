@@ -1,13 +1,14 @@
 {
   "name": "checkout-links",
   "displayName": "Checkout Links",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Make links that take buyers straight to your store's checkout with the cart already filled, and see which link sold.",
   "author": {
     "name": "Checkout Links",
     "url": "https://checkoutlinks.com"
   },
   "homepage": "https://checkoutlinks.com",
+  "privacyPolicyUrl": "https://checkoutlinks.com/privacy-policy",
   "license": "MIT",
   "keywords": [
     "checkout",

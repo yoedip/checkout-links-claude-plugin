@@ -14,7 +14,7 @@ Every seller has one public page, at an address that ends in their handle: a nam
 
 ## The lists are whole lists
 
-`links`, `socials`, `elsewhere.links` and `questions.items` are each sent as the WHOLE list, in the order the page shows them. To add one thing, read the page, add it to the list and send the list back; sending only the new thing takes the others off. To reorder, send the same things in the new order.
+`links`, `socials`, the `links` of `elsewhere` and the `items` of `questions` are each sent as the WHOLE list, in the order the page shows them. To add one thing, read the page, add it to the list and send the list back; sending only the new thing takes the others off. To reorder, send the same things in the new order.
 
 ## A first page
 
@@ -22,7 +22,7 @@ Every seller has one public page, at an address that ends in their handle: a nam
 2. Ask what the page is for and what should be on it, unless the user said. Do not invent social addresses, a bio or answers: ask, or use what the user gave.
 3. `find_links` for the links that could go on it. Only a link that is active, not ended, and neither a template nor a child link can be on a page.
 4. One `update_page` with the name, a one-line bio, the links in order, and whatever else the user gave.
-5. Give the user the page's `url`, and say what is on it.
+5. Give the user the page's address, and say what is on it.
 
 ## Pictures and the look
 
@@ -36,7 +36,7 @@ Each link on the page shows a title and a line under it. They are the link's own
 
 ## Icons and other links
 
-- A social icon leads to a full https address, a mail address (for `email`), or a profile name like `@name` on a platform that has profiles.
+- A social icon leads to a full https address, a mail address (for `email`), or a profile name with its at sign on a platform that has profiles.
 - `elsewhere` is for places that are not Checkout Links links: the store, a collection, a contact address. Each needs a title and an https or mail address.
 
 ## Taking the page down, and its address
