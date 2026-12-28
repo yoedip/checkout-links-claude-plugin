@@ -13,6 +13,7 @@ A link puts a set cart in the store's checkout. It is identified by its `shortco
 2. **Check what the search said.**
    - `requires_purchase_option`: the product can only be sold with one of its purchase options (a pre-order, a deposit, a subscription). Pass that option's id as the item's `purchase_option_id`.
    - Out of stock: say so before making the link.
+   - Not sure a link can sell it (an id the user gave, a product just added to the store): `check_products` says for each variant whether a link can sell it and, if not, why: not on the Checkout Links sales channel (`publish_products` puts it there), a draft, archived, out of stock, or no such variant.
 3. **`create_link`** with a `name` (the seller's own label) and `items`. Add a `path` when the user wants a readable address, like `vip-presale`; without one the link gets a short code. A taken path gets a number added, so read the `url` that comes back rather than assuming it.
 4. **Give the user the `url`.** If the answer has `warnings`, tell the user what they say: a warning means the link was saved but something will not work as asked.
 

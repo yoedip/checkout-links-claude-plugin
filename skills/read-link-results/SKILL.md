@@ -1,6 +1,6 @@
 ---
 name: read-link-results
-description: Report how Checkout Links links have performed. Use when the user asks which link sold, how many clicks or orders a link got, where the sales came from, how a campaign or an influencer did, or wants links compared.
+description: Report how Checkout Links links have performed. Use when the user asks which link sold, how many clicks or orders a link got, where the sales came from, how a campaign or an influencer did, wants links compared, asks for figures by channel, device, country or campaign, or wants a report made or saved.
 ---
 
 # Read a link's results
@@ -42,3 +42,18 @@ Lead with the answer to the question asked, in one sentence, then the figures. U
 - A line marked `deleted` is a link that no longer exists but had clicks or orders in the window.
 - As with one link, a window that starts before orders were counted gives `sales_counted_since` and no rate.
 
+## Reports: any figures, split any way
+
+`run_report` answers what the two tools above do not split by: channel, device, country, browser, referrer, ad platform, campaign, popup, why clicks ended. It also compares with an earlier period. Its `query` input describes the whole language. For one link's or the store's plain totals, `get_link_stats` and `get_store_stats` are shorter.
+
+- **A ready-made report may already be it.** `find_reports` lists them with their queries: run one by its id or name, or take its query and change it.
+- **"Sales"** is `sales`: what buyers paid, the same figure as `order_total`. Use `net_sales` only when the user asks for net sales, and say which one it is.
+- **Which channel, device or country an order came from** is known only when its click is. The row with an empty value is the orders and clicks where it is not: show it as "Unknown", do not leave it out.
+- **`notes`** says when part of the period is from before a figure was counted. Pass it on.
+- **`more: true`** means there were other rows. The totals still cover all of them. Over time, a note says from which day the rows are, or at which day a LIMIT of the query stopped them.
+- **An account with several checkouts** has them added together, in one currency. Split by `checkout` to tell them apart.
+- **A query that is refused** says which word is wrong and often the one that was meant: correct it and run it again.
+
+## Saving a report
+
+When the user wants to keep a report, `save_report` with a name and the query puts it under Reports in Checkout Links, where everyone on the account sees it. Give the user the address it returns. Run the query first, so what is saved is what they saw. To change one, name it in `report`: its old query is written over. `delete_reports` deletes saved reports for good, so name them and get a yes first.

@@ -10,7 +10,7 @@ This plugin connects Claude to your Checkout Links account and adds the know-how
 - **plan-a-launch**: a presale, a drop or a limited offer, with a start, an end and who may open it.
 - **set-up-the-page**: your public page on checkout.to: what is on it, how it looks, its address.
 - **set-up-the-store**: what your links depend on in the store: products a link can sell, and the store-wide switches.
-- **read-link-results**: clicks, orders and what buyers paid, per link and per source.
+- **read-link-results**: clicks, orders and what buyers paid, per link and per source, and reports split any way you ask.
 - **fix-a-link**: why a link is not working or not selling.
 - **get-started**: the first connection.
 
@@ -22,9 +22,12 @@ Everything the plugin does goes through one server, `https://mcp.checkoutlinks.c
 
 - `find_links`, `get_link`, `get_link_qr`: your links, their settings and their QR codes.
 - `get_link_stats`, `get_store_stats`: clicks, orders and what buyers paid.
+- `run_report`, `find_reports`: any figures of your links as a table (by channel, device, country, campaign and more, compared with an earlier period), and the reports saved in Checkout Links.
 - `get_page`, `get_page_qr`: your public page and its QR code.
 - `search_products`, `find_collections`, `find_discount_codes`, `get_store`: your store's products, collections, discount codes, currencies and order tags.
+- `check_products`: whether a link can sell each product, and why not.
 - `find_customers`: your store's customers by name or email: name, email, number of orders, and the code that makes a link that customer's own.
+- `get_prefilled_url`: a link's url with one person's email, name and shipping address in it, as you typed them, so checkout opens with them filled in. Nothing is saved.
 - `connect_store`: gives a link for connecting a store. Nothing is connected until someone signed in to that store's Shopify admin opens the link and presses Connect.
 
 ### Creates, changes and publishes
@@ -36,6 +39,7 @@ Only when you allowed changes at sign-in.
 - `update_child_links`: writes a link's settings over all of its child links, replacing changes made on a child link itself.
 - `change_child_links`: pauses child links, switches them on again, or deletes them (see Deletes).
 - `change_link_path`, `change_page_handle`: change a link's address, or the address of your public page. The old address stops working at once.
+- `save_report`: saves a report in Checkout Links under a name, or changes the name or content of one you saved.
 - `update_page`: publishes to your public page on checkout.to: what is on it, how it looks, and whether the page is live.
 - `publish_products`: publishes products and collections to your store's Checkout Links sales channel, so a link can sell them. It changes nothing about the products themselves.
 - `set_up_store`: switches on, for the whole store, Checkout Links' discount and the checkout rule behind "once per customer". It cannot switch either off.
@@ -46,6 +50,7 @@ Only when you allowed changes at sign-in.
 Only when you allowed changes at sign-in.
 
 - `delete_links`, and `change_child_links` when asked to delete: delete links for good. Their addresses stop working at once and they cannot be brought back.
+- `delete_reports`: deletes saved reports for good. The figures they showed are not touched.
 
 ### What it cannot do
 

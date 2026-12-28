@@ -1,6 +1,6 @@
 ---
 name: personal-links
-description: Make a Checkout Links link that is one customer's own. Use for a reorder link, a link back to a checkout a customer left, a link that opens with a customer's details already filled in, or when the user names a customer by name or email and wants a link for them.
+description: Make a Checkout Links link that is one customer's own. Use for a reorder link, a link back to a checkout a customer left, a link that opens with a person's email, name and shipping address already filled in, or when the user names a customer by name or email and wants a link for them.
 ---
 
 # A link for one customer
@@ -14,7 +14,18 @@ Any link becomes one customer's own by adding `?c=` and that customer's shortcod
 - Search by email when the user has it: it finds one customer. A name can match several.
 - When there are several matches, show them (name, email, number of orders) and ask which one. Never pick for the user.
 - A customer's own address is for that customer alone. Whoever opens it sees their details at checkout, so do not put it anywhere others can open it, and say so when handing it over.
-- Use the shortcode from `find_customers` only. Never put anything else after `?c=`.
+- After `?c=` goes the shortcode from `find_customers`, or what `get_prefilled_url` returned. Never write anything else there yourself.
+
+## Someone who is not a customer yet
+
+`get_prefilled_url` takes a link and what the user knows of the person (email, name, shipping address) and returns the link's url with those details in it. Checkout opens with them filled in, and the person can change them.
+
+- Try `find_customers` first when the person may have bought before: a customer's own address does not show their details in it.
+- Send only what the user gave. Never guess a missing part of an address. An address needs its country.
+- Use the url exactly as returned. Changing or shortening it by hand can lose part of the address.
+- The details can be read in the url by anyone who has it. Say so when handing it over, and that it is for that person alone.
+- It takes no phone number: the checkout asks for that itself.
+- It fills in who is buying, not the cart: a reorder link opened this way adds no earlier order.
 
 ## Reorder links and abandoned-checkout links
 
